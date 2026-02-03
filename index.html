@@ -194,11 +194,20 @@ button{
 
 <div class="tap">tap anywhere 💗</div>
 <div class="signature">made with 💗 by Zia</div>
+<button id="playMusicBtn" style="position:fixed;top:10px;right:10px;z-index:1000;padding:10px 16px;border-radius:8px;background:#ff5f8f;color:white;border:none;cursor:pointer;">
+  Play Music
+</button>
 
 <script>
 const slides=document.querySelectorAll('.slide');
 let idx=0;
 const music=document.getElementById('music');
+const playBtn = document.getElementById('playMusicBtn');
+playBtn.addEventListener('click', () => {
+  const music = document.getElementById('music');
+  music.volume = 0.6;
+  music.play().catch(err => console.log(err));
+});
 
 /* SLIDE CLICK */
 document.addEventListener('click',()=>{
